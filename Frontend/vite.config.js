@@ -9,3 +9,13 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] })
   ],
 })
+
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(),
+  ],
+})
