@@ -1,16 +1,11 @@
-import { useState } from 'react'
 import AppRoutes from "./routes/AppRoutes";
 
 function App() {
   return (
-    <div>
-      <h1>StreamFlix</h1>
-       <AppRoutes />;
+    <div className="min-h-screen bg-[#141414] text-white">
+      <AppRoutes />
     </div>
   );
-
-   <AppRoutes />;
 }
 
-export default App; 
-
+export default App;

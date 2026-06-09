@@ -8,7 +8,13 @@ const watchlistSlice = createSlice({
 
   reducers: {
     addToWatchlist: (state, action) => {
-      state.items.push(action.payload);
+      const exists = state.items.some(
+        (movie) => movie.id === action.payload.id
+      );
+
+      if (!exists) {
+        state.items.push(action.payload);
+      }
     },
 
     removeFromWatchlist: (state, action) => {

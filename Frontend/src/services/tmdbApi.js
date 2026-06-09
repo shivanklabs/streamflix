@@ -1,43 +1,56 @@
 import axios from "axios";
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
-
 const BASE_URL = "https://api.themoviedb.org/3";
 
-export const fetchTrending = async () => {
-  const response = await axios.get(
-    `${BASE_URL}/trending/movie/week?api_key=${API_KEY}`
-  );
+const tmdbClient = axios.create({
+  baseURL: BASE_URL,
+  params: {
+    api_key: API_KEY,
+  },
+});
 
-  return response.data.results;
+const checkApiKey = () => {
+  if (!API_KEY) {
+    throw new Error("TMDB API key is missing in Frontend/.env");
+  }
+};
+
+const cleanMovies = (movies = []) => {
+  return movies.filter((movie) => movie && movie.poster_path);
+};
+
+export const fetchTrending = async () => {
+  checkApiKey();
+  const response = await tmdbClient.get("/trending/movie/week");
+  return cleanMovies(response.data.results);
 };
 
 export const fetchPopular = async () => {
-  const response = await axios.get(
-    `${BASE_URL}/movie/popular?api_key=${API_KEY}`
-  );
-
-  return response.data.results;
+  checkApiKey();
+  const response = await tmdbClient.get("/movie/popular");
+  return cleanMovies(response.data.results);
 };
 
 export const fetchTopRated = async () => {
-  const response = await axios.get(
-    `${BASE_URL}/movie/top_rated?api_key=${API_KEY}`
-  );
-
-  return response.data.results;
+  checkApiKey();
+  const response = await tmdbClient.get("/movie/top_rated");
+  return cleanMovies(response.data.results);
 };
+
 export const fetchMovieDetails = async (id) => {
-  const response = await axios.get(
-    `${BASE_URL}/movie/${id}?api_key=${API_KEY}`
-  );
-
+  checkApiKey();
+  const response = await tmdbClient.get(`/movie/${id}`);
   return response.data;
-}; 
-export const searchMovies = async (query) => {
-  const response = await axios.get(
-    `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${query}`
-  );
+};
 
-  return response.data.results;
+export const searchMovies = async (query) => {
+  checkApiKey();
+  const response = await tmdbClient.get("/search/movie", {
+    params: {
+      query,
+    },
+  });
+
+  return cleanMovies(response.data.results);
 };

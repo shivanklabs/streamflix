@@ -1,22 +1,37 @@
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
+
+const navItems = [
+  { path: "/", label: "Home" },
+  { path: "/search", label: "Search" },
+  { path: "/watchlist", label: "My List" },
+  { path: "/profile", label: "Profile" },
+  { path: "/login", label: "Login" },
+  { path: "/signup", label: "Signup" },
+];
 
 export default function Navbar() {
   return (
-    <nav className="fixed top-0 w-full z-50 bg-black/80 backdrop-blur-md">
-      <div className="flex items-center justify-between px-10 py-4">
-        <h1 className="text-red-600 text-3xl font-bold">
+    <nav className="fixed top-0 w-full z-50 bg-black/85 backdrop-blur-md border-b border-white/10">
+      <div className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between lg:px-10">
+        <NavLink to="/" className="text-red-600 text-2xl sm:text-3xl font-bold tracking-wide">
           STREAMFLIX
-        </h1>
+        </NavLink>
 
-        <div className="flex gap-6">
-          <Link to="/">Home</Link>
-          <Link to="/search">Search</Link>
-          <Link to="/watchlist">My List</Link>
-          <Link to="/profile">Profile</Link>
-          <Link to="/login">Login</Link>
-
-          <Link to="/signup">Signup</Link>
-        </div> 
+        <div className="flex flex-wrap gap-4 text-sm text-gray-200 sm:gap-6">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                isActive
+                  ? "text-white font-semibold"
+                  : "text-gray-300 hover:text-white"
+              }
+            >
+              {item.label}
+            </NavLink>
+          ))}
+        </div>
       </div>
     </nav>
   );
