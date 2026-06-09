@@ -20,6 +20,13 @@ const cleanMovies = (movies = []) => {
   return movies.filter((movie) => movie && movie.poster_path);
 };
 
+export const fetchMovieTrailer = async (id) => {
+  const response = await axios.get(
+    `${BASE_URL}/movie/${id}/videos?api_key=${API_KEY}`
+  );
+
+  return response.data.results;
+};
 export const fetchTrending = async () => {
   checkApiKey();
   const response = await tmdbClient.get("/trending/movie/week");
