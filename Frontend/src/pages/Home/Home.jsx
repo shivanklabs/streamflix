@@ -1,24 +1,36 @@
 import { useEffect, useState } from "react";
+
 import Navbar from "../../components/Navbar/Navbar";
 import Banner from "../../components/Banner/Banner";
 import MovieRow from "../../components/MovieRow/MovieRow";
 
-import { fetchTrending } from "../../services/tmdbApi";
+import {
+  fetchTrending,
+  fetchPopular,
+  fetchTopRated,
+} from "../../services/tmdbApi";
 
 export default function Home() {
-  const [movies, setMovies] = useState([]);
+  const [trending, setTrending] = useState([]);
+  const [popular, setPopular] = useState([]);
+  const [topRated, setTopRated] = useState([]);
 
   useEffect(() => {
-    const loadData = async () => {
+    const loadMovies = async () => {
       try {
-        const data = await fetchTrending();
-        setMovies(data);
+        const trendingData = await fetchTrending();
+        const popularData = await fetchPopular();
+        const topRatedData = await fetchTopRated();
+
+        setTrending(trendingData);
+        setPopular(popularData);
+        setTopRated(topRatedData);
       } catch (error) {
         console.error(error);
       }
     };
 
-    loadData();
+    loadMovies();
   }, []);
 
   return (
@@ -28,12 +40,18 @@ export default function Home() {
 
       <MovieRow
         title="Trending Now"
-        movies={movies}
+        movies={trending}
       />
-      {/* <MovieRow
-        title="Top 10  movies"
-        movies={movies}
-      /> */}
+
+      <MovieRow
+        title="Popular Movies"
+        movies={popular}
+      />
+
+      <MovieRow
+        title="Top Rated"
+        movies={topRated}
+      />
     </>
   );
 }
