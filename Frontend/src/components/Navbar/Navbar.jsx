@@ -13,7 +13,10 @@ export default function Navbar() {
           <Link to="/search">Search</Link>
           <Link to="/watchlist">My List</Link>
           <Link to="/profile">Profile</Link>
-        </div>
+          <Link to="/login">Login</Link>
+
+          <Link to="/signup">Signup</Link>
+        </div> 
       </div>
     </nav>
   );

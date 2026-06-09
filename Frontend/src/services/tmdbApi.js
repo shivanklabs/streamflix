@@ -33,4 +33,11 @@ export const fetchMovieDetails = async (id) => {
   );
 
   return response.data;
+}; 
+export const searchMovies = async (query) => {
+  const response = await axios.get(
+    `${BASE_URL}/search/movie?api_key=${API_KEY}&query=${query}`
+  );
+
+  return response.data.results;
 };

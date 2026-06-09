@@ -14,7 +14,7 @@ export default function Home() {
   const [trending, setTrending] = useState([]);
   const [popular, setPopular] = useState([]);
   const [topRated, setTopRated] = useState([]);
-
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     const loadMovies = async () => {
       try {
@@ -27,11 +27,20 @@ export default function Home() {
         setTopRated(topRatedData);
       } catch (error) {
         console.error(error);
+      } finally {
+        setLoading(false);
       }
     };
 
     loadMovies();
   }, []);
+  if (loading) {
+  return (
+    <h1 className="text-center text-3xl">
+      Loading...
+    </h1>
+  );
+}
 
   return (
     <>

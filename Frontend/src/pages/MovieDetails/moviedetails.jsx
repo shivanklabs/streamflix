@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-
+import { useDispatch } from "react-redux";
+import { addToWatchlist } from "../../redux/slices/watchlistSlice";
 import { fetchMovieDetails } from "../../services/tmdbApi";
 
 export default function MovieDetails() {
   const { id } = useParams();
+  const dispatch = useDispatch();
 
   const [movie, setMovie] = useState(null);
 
@@ -39,6 +41,14 @@ export default function MovieDetails() {
       <p className="mt-2">
         Rating: {movie.vote_average}
       </p>
+
+      <button
+        onClick={() => dispatch(addToWatchlist(movie))}
+        className="mt-4 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+      >
+        Add to Watchlist
+      </button>
     </div>
+    
   );
 }
